@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {
+      "title": "Introduction to Artificial Intelligence",
+      "content": "Artificial intelligence (AI) is the simulation of human intelligence processes by computer systems. These processes include learning, reasoning, and self-correction. AI can be categorized into narrow AI, which is designed for specific tasks, and general AI, which can perform any intellectual task that a human can. Machine learning is a subset of AI that enables systems to learn from data without being explicitly programmed. Deep learning, a further subset, uses neural networks with many layers to analyze data. Natural language processing (NLP) allows machines to understand and generate human language. Computer vision enables machines to interpret visual information from the world."
+    },
+    {
+      "title": "History of Machine Learning",
+      "content": "Machine learning has its roots in the 1950s when Alan Turing proposed the Turing Test to measure machine intelligence. In 1956, the Dartmouth Conference coined the term 'artificial intelligence'. Early AI focused on rule-based systems and symbolic reasoning. The 1980s saw the rise of expert systems. The 1990s brought statistical methods and support vector machines. The 2000s introduced ensemble methods like random forests and gradient boosting. The 2010s were dominated by deep learning breakthroughs, starting with AlexNet winning ImageNet in 2012. Transformers, introduced in 2017, revolutionized NLP and led to models like BERT and GPT."
+    },
+    {
+      "title": "Vector Databases and Semantic Search",
+      "content": "Vector databases store data as high-dimensional vectors, enabling semantic similarity search. Unlike traditional keyword search, semantic search understands the meaning behind queries. Embeddings are numerical representations of text, images, or other data in a vector space. Similar items have vectors that are close together in this space. FAISS (Facebook AI Similarity Search) is a popular library for efficient similarity search. It supports both exact and approximate nearest neighbor search. Other vector databases include Pinecone, Weaviate, Chroma, and Qdrant. Retrieval-Augmented Generation (RAG) combines vector search with large language models to answer questions based on a knowledge base."
+    },
+    {
+      "title": "Large Language Models",
+      "content": "Large language models (LLMs) are AI models trained on vast amounts of text data to understand and generate human language. GPT (Generative Pre-trained Transformer) by OpenAI is one of the most well-known LLMs. These models use the transformer architecture with attention mechanisms. They are pre-trained on internet-scale data and fine-tuned for specific tasks. LLMs can perform tasks like text generation, summarization, translation, question answering, and code generation. Prompt engineering is the practice of crafting inputs to guide LLM outputs. Temperature controls the randomness of outputs. Context window refers to the maximum amount of text the model can process at once."
+    }
+  ]
+}

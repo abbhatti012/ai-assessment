@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DocQA</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <h1>DocQA</h1>
+  </div>
+  <div style="padding:0 8px 8px;">
+    <button class="new-chat-btn" onclick="newThread()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      New chat
+    </button>
+  </div>
+  <div id="thread-list"></div>
+  <div id="sidebar-footer">
+    <button class="new-chat-btn" style="color:var(--danger);border-color:var(--danger);" onclick="clearAllChats()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+      </svg>
+      Clear all chats
+    </button>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════ MAIN CHAT ═══════════════════════════ -->
+<main id="main">
+  <div id="chat-header">
+    <span id="chat-title">New chat</span>
+  </div>
+  <div id="messages">
+    <div id="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <p>Ask a question about your documents</p>
+    </div>
+  </div>
+  <div id="input-area">
+    <div class="input-row">
+      <textarea id="question" rows="1" placeholder="Ask anything about your documents…"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="input-hint">Press Enter to send · Shift+Enter for new line</div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════ RIGHT PANEL ═══════════════════════════ -->
+<aside id="right-panel">
+  <div id="panel-tabs">
+    <button class="tab-btn active" onclick="switchTab('ingest')">Ingest</button>
+    <button class="tab-btn" onclick="switchTab('upload')">Upload</button>
+    <button class="tab-btn" onclick="switchTab('docs')">Documents</button>
+  </div>
+
+  <!-- INGEST TAB -->
+  <div id="tab-ingest" class="tab-content active">
+    <div class="field">
+      <label>Title</label>
+      <input type="text" id="docTitle" placeholder="Document title"/>
+    </div>
+    <div class="field">
+      <label>Content</label>
+      <textarea id="docContent" placeholder="Paste document text here…" style="min-height:140px;"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="ingestDoc()">Index Document</button>
+    <div class="status-msg" id="ingestStatus"></div>
+  </div>
+
+  <!-- UPLOAD TAB -->
+  <div id="tab-upload" class="tab-content">
+    <div class="field">
+      <label>Title</label>
+      <input type="text" id="fileTitle" placeholder="Document title"/>
+    </div>
+    <div id="upload-drop"
+         onclick="document.getElementById('fileInput').click()"
+         ondragover="event.preventDefault();this.classList.add('drag')"
+         ondragleave="this.classList.remove('drag')"
+         ondrop="handleDrop(event)">
+      <input type="file" id="fileInput" accept=".txt,.md,.pdf" onchange="handleFileSelect(event)"/>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:8px;">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <div id="dropLabel">Drop file or click to browse</div>
+      <div style="font-size:.72rem;margin-top:4px;">TXT · MD · PDF</div>
+    </div>
+    <button class="btn btn-primary" onclick="uploadFile()" style="margin-top:8px;">Upload & Index</button>
+    <div class="status-msg" id="uploadStatus"></div>
+  </div>
+
+  <!-- DOCS TAB -->
+  <div id="tab-docs" class="tab-content">
+    <button class="btn btn-primary" onclick="loadDocs()" style="margin-bottom:4px;">Refresh</button>
+    <div id="docList"><div class="empty-docs">No documents indexed yet.</div></div>
+  </div>
+</aside>
+
+<script src="/app.js"></script>
+</body>
+</html>
